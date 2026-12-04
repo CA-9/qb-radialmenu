@@ -1,0 +1,136 @@
+.rm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.rm-stage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.rm-ring {
+  position: absolute;
+  inset: 0;
+  border: 70px solid rgba(30, 35, 42, 0.75);
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: 0 0 42px rgba(0, 0, 0, 0.55);
+}
+
+.rm-wedge {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: none;
+}
+
+.rm-item {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  margin: 0;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: #ff5500;
+  transition:
+    color 0.15s ease,
+    transform 0.15s ease,
+    filter 0.15s ease;
+}
+
+.rm-item i {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.rm-item-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: #d7dde6;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  max-width: 130px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rm-item--active {
+  color: #ffffff;
+  transform: translate(-50%, -50%) scale(1.15);
+  filter: drop-shadow(0 0 8px rgba(255, 85, 0, 0.9));
+}
+
+.rm-item--active .rm-item-label {
+  color: #ffffff;
+}
+
+.rm-hub {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 240px;
+  height: 240px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba(15, 18, 22, 0.9);
+  border: 3px solid #ff5500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  box-shadow:
+    0 0 30px rgba(0, 0, 0, 0.5),
+    inset 0 0 30px rgba(0, 0, 0, 0.35);
+}
+
+.rm-hub-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+}
+
+.rm-hub-back {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #ff5500;
+  background: rgba(255, 85, 0, 0.08);
+  color: #ff5500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.rm-hub-back:hover {
+  background: #ff5500;
+  color: #ffffff;
+  transform: scale(1.08);
+}
+
+.rm-hub-back i {
+  font-size: 15px;
+}
